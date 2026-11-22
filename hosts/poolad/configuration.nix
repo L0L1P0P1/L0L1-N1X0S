@@ -157,7 +157,7 @@
   sddm.enable = true;
   tauon.enable = true;
   teamspeak.enable = false;
-  throne.enable = false;
+  v2raya.enable = true;
   virtualbox.enable = true;
   flatpak = {
     enable = true;

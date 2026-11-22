@@ -188,7 +188,7 @@
   typst.enable = true;
   libreOffice.enable = true;
   platformio.enable = true;
-  throne.enable = false;
+  v2raya.enable = true;
   nix-ld.enable = true;
   pdfTools.enable = true;
   photoPrism.enable = false;

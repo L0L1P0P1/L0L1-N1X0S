@@ -25,7 +25,7 @@
     ./photoPrism.nix
     ./tauon.nix
     ./teamspeak.nix
-    ./throne.nix
+    ./v2raya.nix
     ./virtualbox.nix
   ];
 
