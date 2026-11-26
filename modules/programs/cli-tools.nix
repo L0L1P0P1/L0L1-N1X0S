@@ -14,6 +14,7 @@
   config = lib.mkIf config.cli-tools.enable {
     environment.systemPackages =
       (with pkgs; [
+        # quarto
         aria2
         bat
         bluetuith
@@ -33,6 +34,7 @@
         git
         gnumake
         htop
+        iftop
         iwd
         jq
         keychain
@@ -45,17 +47,18 @@
         massdns
         mlocate
         net-tools
+        nethogs
         nitch
-        nixfmt
         nix-index
+        nix-tree
+        nixfmt
         nixpkgs-manual
         nixpkgs-review
-        nix-tree
         nmap
         ntfs3g
         pandoc
         pkg-config
-        # quarto
+        powertop
         rar
         ripgrep
         speedtest-go
@@ -72,6 +75,7 @@
         whois
         xev
         xkbmon
+        yt-dlp
         zdns
         zip
         zmap

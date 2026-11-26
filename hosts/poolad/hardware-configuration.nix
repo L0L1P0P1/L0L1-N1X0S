@@ -23,7 +23,7 @@
       "amdgpu"
     ];
   };
-  boot.blacklistedKernelModules = [ "k10temp" ];
+  boot.blacklistedKernelModules = [ ];
 
   boot.kernelParams = [
     "kvm.enable_virt_at_load=0"
