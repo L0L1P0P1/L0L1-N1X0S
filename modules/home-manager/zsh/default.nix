@@ -192,8 +192,12 @@
         add_newline = true;
         command_timeout = 36000;
         format = ''
-          [┌──────](bold green) $all[└─](bold green) $jobs$username$hostname$character
+          [╭─](bold green) $directory$git_branch$git_commit$git_state$git_status$git_metrics$fill$all$cmd_duration$line_break
+          [╰─](bold green) $jobs$username$hostname$character
         '';
+        line_break = {
+          disabled = true;
+        };
         cmd_duration = {
           min_time = 800;
           show_milliseconds = false;
@@ -208,9 +212,21 @@
           format = "[@$hostname](italic bold blue) ";
           ssh_only = false;
         };
+        git_commit = {
+          commit_hash_length = 7;
+          only_detached = false;
+        };
+        git_metrics.disabled = false;
+        rust = {
+          symbol = "󱘗 ";
+        };
+        golang = {
+          symbol = " ";
+          format = "[$symbol($version )($mod_version )]($style)";
+        };
         character = {
-          success_symbol = "[⤳](bold green) ";
-          error_symbol = "[⤳](bold red) ";
+          success_symbol = "[λ](bold green)";
+          error_symbol = "[λ](bold red)";
         };
       };
     };
