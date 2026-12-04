@@ -20,7 +20,6 @@
         "ls" = "ls --color";
         "cd" = "z";
         "nv" = "nvim";
-        "s" = "sesh connect $(sesh list --icons | fzf --ansi --preview 'sesh preview {}')";
         ".." = "cd ../";
         "..." = "cd ../..";
       };
@@ -37,7 +36,7 @@
         enable = true;
       };
       localVariables = {
-        TERM = "xterm-256color";
+        TERM = "tmux-256color";
       };
       initContent =
         let
@@ -90,6 +89,26 @@
               sudo systemctl daemon-reload && sudo systemctl restart nix-daemon
             }
           '';
+          seshFunc = ''
+            s() {
+              local session
+              local fzf_args=(
+                --ansi
+                --no-sort
+                --border-label ' sesh '
+                --prompt '⚡  '
+                --preview 'sesh preview {}'
+              )
+
+              # Only use fzf's --tmux popup if already inside a tmux session
+              if [[ -z "$TMUX" ]]; then
+                fzf_args+=(--no-tmux --height 60% --border)
+              fi
+
+              session=$(sesh list --icons | fzf "''${fzf_args[@]}")
+              [[ -n "$session" ]] && sesh connect "$session"
+            }
+          '';
         in
         lib.mkMerge [
           zshConfigEarlyInit
@@ -98,6 +117,7 @@
           unsetProxy
           nixproxyOff
           nixproxyOn
+          seshFunc
         ];
     };
 
@@ -148,10 +168,11 @@
       defaultCommand = "fd --type f";
       fileWidget.command = "fd --type f";
       defaultOptions = [
-        "--tmux center,60% "
-        "--layout reverse "
-        "--inline-info "
-        "--preview 'bat -n --color=always {}' "
+        "--tmux center,60%"
+        "--layout reverse"
+        "--inline-info"
+        "--color=bg+:#32302f,bg:#282828,spinner:#89b482,hl:#ea6962,fg:#d4be98,header:#7daea3,info:#d8a657,pointer:#89b482,marker:#a9b665,fg+:#d4be98,prompt:#e78a4e,hl+:#ea6962"
+        "--preview 'bat -n --color=always {}'"
         "--bind 'ctrl-/:change-preview-window(down|hidden|)'"
         "--bind 'ctrl-h:reload:fd --type f -H'"
       ];

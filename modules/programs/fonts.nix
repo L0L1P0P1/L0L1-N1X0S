@@ -21,7 +21,7 @@
         liberation_ttf
         ibm-plex
         sahel-fonts
-        vazir-fonts
+        vazirmatn
         vazir-code-font
         parastoo-fonts
         samim-fonts

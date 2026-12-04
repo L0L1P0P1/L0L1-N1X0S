@@ -18,7 +18,7 @@
     home.pointerCursor = {
       enable = true;
       dotIcons.enable = true;
-      gtk.enable = true;
+      gtk.enable = false;
       x11.enable = true;
       package = pkgs.numix-cursor-theme;
       name = "Numix-Cursor-Light";

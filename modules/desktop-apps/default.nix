@@ -55,7 +55,6 @@
 
         localsend
         pwvucontrol
-        nitrogen
         qpwgraph
         crosspipe
         alsa-utils

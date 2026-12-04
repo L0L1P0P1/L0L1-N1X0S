@@ -5,7 +5,7 @@
   ...
 }:
 let
-  gruvbox = pkgs.gruvbox-gtk-theme.override {
+  gruvbox-gtk-theme = pkgs.gruvbox-gtk-theme.override {
     colorVariants = [ "dark" ];
     sizeVariants = [ "compact" ];
     themeVariants = [ "teal" ];
@@ -15,6 +15,25 @@ let
       "float"
     ];
   };
+  gruvbox-plus-icons =
+    (pkgs.gruvbox-plus-icons.override {
+      folder-color = "pistachio";
+    }).overrideAttrs
+      (old: {
+        postInstall = (old.postInstall or "") + ''
+          sed -i 's/^Inherits=.*/Inherits=hicolor/' $out/share/icons/Gruvbox-Plus-Dark/index.theme
+          sed -i 's/^Inherits=.*/Inherits=hicolor/' $out/share/icons/Gruvbox-Plus-Light/index.theme
+
+          # Force app icons at any size (including 4ch on low-DPI) to use full-color scalable SVGs
+          for theme in Gruvbox-Plus-Dark Gruvbox-Plus-Light; do
+            rm -rf "$out/share/icons/$theme/apps/"{16,22,24,32}
+            for sz in 16 22 24 32; do
+              ln -s scalable "$out/share/icons/$theme/apps/$sz"
+            done
+            gtk-update-icon-cache -f "$out/share/icons/$theme"
+          done
+        '';
+      });
 in
 {
 
@@ -26,13 +45,13 @@ in
     gtk = {
       enable = true;
       iconTheme = {
-        package = pkgs.gruvbox-material-gtk-theme;
-        name = "Gruvbox-Material-Dark";
+        package = gruvbox-plus-icons;
+        name = "Gruvbox-Plus-Dark";
       };
       gtk4.theme = config.gtk.theme;
       theme = {
         name = "Gruvbox-Teal-Dark-Compact-Medium";
-        package = gruvbox;
+        package = gruvbox-gtk-theme;
       };
     };
 
@@ -44,6 +63,7 @@ in
 
     home.packages = with pkgs; [
       kdePackages.qqc2-desktop-style
+      lxappearance
     ];
 
     xdg.configFile = {

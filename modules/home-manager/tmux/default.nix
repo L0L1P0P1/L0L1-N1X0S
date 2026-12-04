@@ -63,8 +63,10 @@
             }
           ) { };
           extraConfig = ''
+            # don't exit on no session
+            set -s exit-empty off
+
             # gruvbox 
-            set -ga terminal-overrides ",xterm-256color:Tc"
             set -g @gruvbox_flavour 'material'
             set -g @gruvbox_window_left_separator "█"
             set -g @gruvbox_window_right_separator "█ "
@@ -96,7 +98,7 @@
           extraConfig = ''
             set -g @continuum-restore 'on'
             set -g @continuum-save-interval '5'
-            set -g @continuum-boot 'on'
+            set -g @continuum-boot 'off'
           '';
         }
         {

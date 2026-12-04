@@ -192,7 +192,7 @@
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     ignoreShellProgramCheck = true;
-    packages = with pkgs; [ matlab ];
+    # packages = with pkgs; [ matlab ];
   };
 
   # shell environment

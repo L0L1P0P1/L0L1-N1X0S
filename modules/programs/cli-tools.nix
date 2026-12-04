@@ -28,6 +28,7 @@
         dragon-drop
         drill
         dua
+        feh
         ffmpeg
         gh
         ghostscript

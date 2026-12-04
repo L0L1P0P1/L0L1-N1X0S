@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  pkgsUnstable,
   ...
 }:
 let
@@ -26,12 +25,14 @@ in
   config = lib.mkIf config.rofi.enable {
     programs.rofi = {
       enable = true;
-      modes = [
-        "drun"
-        "emoji"
-        "calc"
-      ];
-      extraConfig = {
+      settings = {
+        modes = [
+          "drun"
+          "emoji"
+          "calc"
+        ];
+        terminal = "${pkgs.kitty}/bin/kitty";
+
         kb-primary-paste = "Control+V,Shift+Insert";
         kb-secondary-paste = "Control+v,Insert";
         display-drun = "󰣖  drun:";
@@ -40,12 +41,11 @@ in
         display-power-menu = "󰐥 power-menu:";
         dpi = config.rofi.dpi;
       };
-      terminal = "${pkgs.kitty}/bin/kitty";
+      theme = ./gruvbox-material.rasi;
       plugins = [
         pkgs.rofi-calc
         pkgs.rofi-emoji
       ];
-      theme = ./gruvbox-material.rasi;
     };
     home.packages = [
       rofi-power-menu

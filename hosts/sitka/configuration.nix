@@ -124,7 +124,7 @@
       enable = true;
       pulse.enable = true;
       alsa.enable = true;
-      jack.enable = true;
+      jack.enable = false;
       alsa.support32Bit = true;
     };
 
@@ -233,7 +233,7 @@
       "docker"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
-    packages = with pkgs; [ matlab ];
+    # packages = with pkgs; [ matlab ];
   };
 
   # shell environment

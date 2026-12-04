@@ -419,8 +419,11 @@ os.environ["XDG_CURRENT_DESKTOP"] = "qtile"
 
 @hook.subscribe.startup_once
 def autostart_once():
+    env = os.environ.copy()
     home = os.path.expanduser("~")
+    env["TMUX_TMPDIR"] = f"/run/user/{os.getuid()}"
     subprocess.Popen([home + "/.config/qtile/autostart_once.sh"])
+    subprocess.Popen(["tmux", "start-server"], env=env)
 
 
 @hook.subscribe.startup

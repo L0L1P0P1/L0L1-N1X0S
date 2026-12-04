@@ -37,7 +37,7 @@
         default = ''
           #!/usr/bin/env bash
 
-          nitrogen --restore &
+          ~/.fehbg &
           setxkbmap -layout us,ir -variant altgr-intl, -option 'grp:alt_shift_toggle' &
         '';
       };
