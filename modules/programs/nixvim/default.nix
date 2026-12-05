@@ -251,8 +251,19 @@
 
         markview = {
           enable = true;
+          lazyLoad.settings.ft = [
+            "markdown"
+            "quarto"
+            "rmd"
+          ];
           settings = {
             preview = {
+              # markview renders typst by default too, which makes .typ editing laggy
+              filetypes = [
+                "markdown"
+                "quarto"
+                "rmd"
+              ];
               hybrid_modes = [
                 "n"
               ];

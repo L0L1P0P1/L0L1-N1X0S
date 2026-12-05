@@ -104,7 +104,7 @@
             enable = true;
             package = pkgs.tinymist;
             settings = {
-              exportPdf = "onType";
+              exportPdf = "onSave";
               formatterMode = "typstyle";
             };
           };
