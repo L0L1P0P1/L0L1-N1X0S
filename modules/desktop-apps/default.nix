@@ -26,6 +26,7 @@
     ./tauon.nix
     ./teamspeak.nix
     ./v2raya.nix
+    ./v2rayn.nix
     ./virtualbox.nix
   ];
 
@@ -69,7 +70,6 @@
         telegram-desktop
         vesktop
         obsidian
-        v2rayn
       ]);
   };
 

@@ -34,15 +34,6 @@
           '';
         }
         {
-          command = "QuartoActivate";
-          event = [
-            "FileType"
-          ];
-          pattern = [
-            "markdown"
-          ];
-        }
-        {
           event = [ "BufAdd" ];
           pattern = [ "*.ipynb" ];
           command = "MoltenImportOutput";
@@ -77,7 +68,6 @@
           settings.lsp.diagnostic_update_events = [
             "BufWritePost"
             "InsertLeave"
-            "TextChanged"
           ];
         };
         image = {
@@ -116,7 +106,6 @@
                 enabled = true;
                 triggers = [
                   "BufWritePost"
-                  "TextChanged"
                   "InsertLeave"
                 ];
               };

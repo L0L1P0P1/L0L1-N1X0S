@@ -27,6 +27,13 @@
     programs.zsh = {
       enable = true;
       enableCompletion = true;
+      # use the cached dump (fast); fully rebuild it at most once a day
+      completionInit = ''
+        autoload -U compinit
+        local -a _stale_dump=( ''${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24) )
+        if (( $#_stale_dump )); then compinit; else compinit -C; fi
+        unset _stale_dump
+      '';
 
       dotDir = "${config.xdg.configHome}/zsh";
       syntaxHighlighting = {

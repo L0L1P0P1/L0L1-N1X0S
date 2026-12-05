@@ -37,6 +37,38 @@
 
       nixpkgs.source = inputs.nixpkgs;
 
+      # Performance
+      luaLoader.enable = true;
+      performance = {
+        byteCompileLua = {
+          enable = true;
+          nvimRuntime = true;
+          configs = true;
+          plugins = true;
+        };
+
+        # WARN combinePlugins can be very problematic often, I'm keeping it on since
+        # it is working for now but if it gets any worse I'll leave it be.
+        combinePlugins = {
+          enable = true;
+          standalonePlugins = [
+            "nvim-treesitter"
+            "avante.nvim"
+            "obsidian.nvim"
+            "molten-nvim"
+            "friendly-snippets" # luasnip/blink need its snippet files standalone
+            # doc/recipes.md collides with blink.cmp
+            config.programs.nixvim.plugins.oil.package
+            # doc/news.txt collides with mega.logging
+            "mega.cmdparse"
+            # lua/lualine/themes/gruvbox-material.lua collides with lualine
+            config.programs.nixvim.colorschemes.gruvbox-material.package
+            # its help files use a different encoding (E670 when generating tags)
+            config.programs.nixvim.plugins.markview.package
+          ];
+        };
+      };
+
       # Color Schemes
       colorschemes.gruvbox-material = {
         enable = true;
@@ -59,6 +91,7 @@
         fillchars.eob = " ";
 
         foldlevel = 99;
+        updatetime = 250;
       };
 
       globals = {
@@ -86,6 +119,8 @@
 
       # Plugins
       plugins = {
+        lz-n.enable = true;
+
         gitsigns.enable = true;
         neoscroll.enable = false;
         nix.enable = true;
@@ -96,7 +131,15 @@
         vim-dadbod.enable = true;
         web-devicons.enable = true;
 
-        diffview.enable = true;
+        diffview = {
+          enable = true;
+          lazyLoad.settings.cmd = [
+            "DiffviewOpen"
+            "DiffviewFileHistory"
+            "DiffviewClose"
+            "DiffviewToggleFiles"
+          ];
+        };
         fugitive.enable = true;
 
         smear-cursor = {
@@ -105,9 +148,9 @@
             distance_stop_animating_vertical_bar = 0.2;
             hide_target_hack = false;
             stiffness = 0.8;
-            trailing_stiffness = 0.6;
-            stiffness_insert_mode = 0.7;
-            trailing_stiffness_insert_mode = 0.7;
+            trailing_stiffness = 0.75;
+            stiffness_insert_mode = 0.90;
+            trailing_stiffness_insert_mode = 0.90;
             damping = 0.95;
             damping_insert_mode = 0.95;
             distance_stop_animating = 0.5;
@@ -239,6 +282,7 @@
         obsidian = {
           enable = true;
           package = pkgsUnstable.vimPlugins.obsidian-nvim;
+          lazyLoad.settings.ft = "markdown";
           settings = {
             "legacy_commands" = false;
             frontmatter.enabled = false;
@@ -316,14 +360,44 @@
         treesitter = {
           enable = true;
           package = pkgs.vimPlugins.nvim-treesitter;
-          settings.highlight = {
+          highlight = {
             enable = true;
-            additional_vim_regex_highlighting = true;
+            enableVimSyntax = false; # no double highlighting with regex syntax
+            # skip treesitter highlighting for huge files
+            disable.__raw = ''
+              function(_, buf, _)
+                local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(buf))
+                return ok and stats ~= nil and stats.size > 200 * 1024
+              end
+            '';
           };
           indent.enable = true;
           folding.enable = true;
           nixGrammars = true;
-          grammarPackages = config.programs.nixvim.plugins.treesitter.package.allGrammars;
+          grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
+            bash
+            c
+            cpp
+            dart
+            go
+            html
+            json
+            latex
+            lua
+            markdown
+            markdown_inline
+            nix
+            python
+            query
+            regex
+            rust
+            sql
+            toml
+            typst
+            vim
+            vimdoc
+            yaml
+          ];
         };
 
         luasnip = {
@@ -344,10 +418,28 @@
 
         typst-preview = {
           enable = true;
+          lazyLoad.settings = {
+            ft = "typst";
+            cmd = [ "TypstPreview" ];
+          };
         };
 
         avante = {
           enable = true;
+          lazyLoad.settings = {
+            cmd = [
+              "AvanteAsk"
+              "AvanteChat"
+              "AvanteToggle"
+              "AvanteEdit"
+              "AvanteFocus"
+            ];
+            keys = [
+              "<leader>aa"
+              "<leader>ae"
+              "<leader>at"
+            ];
+          };
 
           settings = {
             mode = "agentic";
@@ -476,6 +568,7 @@
               ghost_text.enabled = true;
               documentation = {
                 auto_show = true;
+                auto_show_delay_ms = 200;
               };
             };
             snippets = {

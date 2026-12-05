@@ -189,6 +189,7 @@
   libreOffice.enable = true;
   platformio.enable = true;
   v2raya.enable = true;
+  v2rayn.enable = true;
   nix-ld.enable = true;
   pdfTools.enable = true;
   photoPrism.enable = false;
@@ -238,7 +239,12 @@
 
   # shell environment
   environment.shells = [ pkgs.zsh ];
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # home-manager runs compinit; avoid running it twice
+    enableCompletion = false;
+  };
+  environment.pathsToLink = [ "/share/zsh" ];
 
   # Home Manager
   home-manager = {

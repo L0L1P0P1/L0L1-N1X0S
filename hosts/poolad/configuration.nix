@@ -158,6 +158,7 @@
   tauon.enable = true;
   teamspeak.enable = false;
   v2raya.enable = true;
+  v2rayn.enable = true;
   virtualbox.enable = true;
   flatpak = {
     enable = true;
@@ -196,7 +197,12 @@
   };
 
   # shell environment
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # home-manager runs compinit; avoid running it twice
+    enableCompletion = false;
+  };
+  environment.pathsToLink = [ "/share/zsh" ];
   environment.shells = [ pkgs.zsh ];
 
   # Home Manager

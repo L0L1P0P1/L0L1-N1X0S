@@ -35,6 +35,11 @@
         # TMUX-passthrough for kitty image
         set -g allow-passthrough on
 
+        # Popup colors (gruvbox) so fzf/sesh popups don't flash the default theme color
+        set -g popup-style "bg=#282828,fg=#d4be98"
+        set -g popup-border-style "bg=#282828,fg=#7c6f64"
+        set -g popup-border-lines rounded
+
         # Cursor style
         set -g cursor-style blinking-bar
 

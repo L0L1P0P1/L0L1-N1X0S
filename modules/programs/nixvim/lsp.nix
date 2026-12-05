@@ -16,7 +16,10 @@
         lspServersToEnable = "all";
       };
 
-      flutter-tools.enable = true;
+      flutter-tools = {
+        enable = true;
+        lazyLoad.settings.ft = "dart";
+      };
 
       lsp = {
         enable = true;
@@ -69,7 +72,7 @@
               basedpyright.analysis = {
                 autoImportCompletions = true;
                 autoSearchPaths = true;
-                diagnosticMode = "workspace";
+                diagnosticMode = "openFilesOnly";
                 typeCheckingMode = "basic";
                 diagnosticSeverityOverrides.reportUnusedExpression = "none";
               };

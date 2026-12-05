@@ -45,7 +45,8 @@
 
           unredir-if-possible = false;
           xrender-sync-fence = false;
-          use-damage = false;
+          # only repaint changed regions (full-screen blur repaint every frame adds input lag)
+          use-damage = true;
           detect-transient = true;
           use-ewmh-active-win = true;
           detect-rounded-corners = true;
