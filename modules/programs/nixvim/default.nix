@@ -140,7 +140,14 @@
             "DiffviewToggleFiles"
           ];
         };
-        fugitive.enable = true;
+
+        fugit2 = {
+          enable = true;
+          settings = {
+            external_diffview = true;
+            libgit2_path = "${pkgs.libgit2}/lib/libgit2${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
+          };
+        };
 
         smear-cursor = {
           enable = true;

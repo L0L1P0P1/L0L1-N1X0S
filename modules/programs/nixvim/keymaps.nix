@@ -392,6 +392,15 @@
     }
 
     {
+      mode = "n";
+      key = "<leader>gr";
+      action = "<cmd>Fugit2Graph<CR>";
+      options = {
+        desc = "Open Fugit2Graph Menu";
+      };
+    }
+
+    {
       mode = [
         "n"
         "i"
@@ -449,6 +458,54 @@
       };
     }
 
+    {
+      mode = "n";
+      key = "<leader>dd";
+      action = "<cmd>DiffviewOpen<cr>";
+      options.desc = "Diff: Working tree (staged/unstaged)";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>dl";
+      action = "<cmd>DiffviewOpen HEAD~1..HEAD<cr>";
+      options.desc = "Diff: Last commit";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>dm";
+      action = "<cmd>DiffviewOpen main...HEAD<cr>";
+      options.desc = "Diff: Current branch vs main";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>db";
+      action = ":DiffviewOpen ";
+      options.desc = "Diff: Prompt for branch/commit";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>dh";
+      action = "<cmd>DiffviewFileHistory %<cr>";
+      options.desc = "Diff: Current file history";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>dH";
+      action = "<cmd>DiffviewFileHistory<cr>";
+      options.desc = "Diff: Repo commit history";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>dq";
+      action = "<cmd>DiffviewClose<cr>";
+      options.desc = "Diff: Close Diffview";
+    }
     # {
     # 	mode = ;
     # 	key = ;
