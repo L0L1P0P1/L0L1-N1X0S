@@ -35,7 +35,7 @@
           sansSerif = [ "Sahel" ];
           monospace = [
             "Lilex Nerd Font"
-            "Vazir Code"
+            "Vazir Code WOL"
           ];
         };
         useEmbeddedBitmaps = true;
