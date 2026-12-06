@@ -26,6 +26,7 @@ Leader is ctrl space
 `Leader + $` to change session name
 `Leader + w` to see session with windows
 `Leader + d` to detach
+`Leader + D` to change current session directory to the current pane
 
 `tmux new -s "name"` for a new session named "name"   
 `tmux ls or Leader + s` to list sessions

@@ -50,6 +50,9 @@
         bind '"' split-window -v -c "#{pane_current_path}"
         bind '%' split-window -h -c "#{pane_current_path}"
 
+        # Change Session Directory to Current Pane
+        bind D attach-session -c "#{pane_current_path}" \; display-message "Session path updated to #{pane_current_path}"
+
         # Source tmux 
         bind r source-file ~/.config/tmux/tmux.conf \; display "Reloaded!"
       '';
