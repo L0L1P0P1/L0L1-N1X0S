@@ -43,6 +43,9 @@
         # Cursor style
         set -g cursor-style blinking-bar
 
+        # Renumber When Deleting Windows
+        set-option -g renumber-windows on
+
         # Split in Current Directory
         bind '"' split-window -v -c "#{pane_current_path}"
         bind '%' split-window -h -c "#{pane_current_path}"
