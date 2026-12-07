@@ -12,7 +12,7 @@
 
   config = lib.mkIf config.audacity.enable {
     environment.systemPackages = with pkgs; [
-      audacity
+      audacity_3
     ];
   };
 }
