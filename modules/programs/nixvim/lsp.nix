@@ -114,7 +114,6 @@
             package = null;
             cmd = [
               "clangd"
-              # "--query-driver=/run/current-system/sw/bin/clang++,${pkgs.clang}/bin/clang++"
               "--function-arg-placeholders"
               "--completion-style=bundled"
               "--background-index"

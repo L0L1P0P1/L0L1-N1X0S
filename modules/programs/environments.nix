@@ -12,11 +12,23 @@
 
   config = lib.mkIf config.environments.enable {
     environment.systemPackages = with pkgs; [
-      clang
-      clang-tools
-      clang-manpages
-      llvm-manpages
-      lldb
+
+      # # libc++ clang. On Linux cc-wrapper only adds libc++'s -L via the nix
+      # # setup hook (builds/shells), so add it + rpath for plain `clang++ foo.cpp`.
+      (llvmPackages_latest.libcxxClang.override (old: {
+        nixSupport = (old.nixSupport or { }) // {
+          cc-ldflags = (old.nixSupport.cc-ldflags or [ ]) ++ [
+            "-L${llvmPackages.libcxx}/lib"
+            "-rpath"
+            "${llvmPackages.libcxx}/lib"
+          ];
+        };
+      }))
+      llvmPackages_latest.clang-tools
+      llvmPackages_latest.clang-manpages
+      llvmPackages_latest.llvm-manpages
+      llvmPackages_latest.lldb
+
       conda
       cmake
       gcc
