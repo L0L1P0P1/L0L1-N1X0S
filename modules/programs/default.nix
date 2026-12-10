@@ -20,6 +20,7 @@
     ./nix-ld.nix
     ./opencode.nix
     ./pdfTools.nix
+    ./kdeconnect.nix
     ./platformio.nix
     ./quarto.nix
     ./sddm
