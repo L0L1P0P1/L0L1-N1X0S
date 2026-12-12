@@ -32,6 +32,7 @@
   ghostty.enable = true;
   picom.enable = true;
   rofi.enable = true;
+  aria2.enable = true;
   tmux.enable = true;
   zsh.enable = true;
 

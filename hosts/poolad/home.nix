@@ -40,6 +40,7 @@
     enable = true;
     dpi = 130;
   };
+  aria2.enable = true;
   tmux.enable = true;
   zsh.enable = true;
 

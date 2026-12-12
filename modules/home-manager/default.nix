@@ -7,6 +7,7 @@
 }:
 {
   imports = [
+    ./aria2.nix
     ./betterlockscreen.nix
     ./cursor-theme.nix
     ./dunst.nix
