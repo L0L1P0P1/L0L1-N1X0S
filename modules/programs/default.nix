@@ -17,6 +17,7 @@
     ./fonts.nix
     ./latex.nix
     ./llama-cpp.nix
+    ./navidrome.nix
     ./nix-ld.nix
     ./opencode.nix
     ./pdfTools.nix
