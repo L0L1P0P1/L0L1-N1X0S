@@ -29,21 +29,22 @@
       llvmPackages_latest.llvm-manpages
       llvmPackages_latest.lldb
 
-      conda
+      cargo
       cmake
+      conda
       gcc
       go
-      rustc
-      cargo
-      rustup
-      rust-analyzer
       libpcap
       lua
-      luarocks
       lua-language-server
       lua52Packages.lua-lsp
+      luarocks
       nodejs_22
+      opentofu
       postgres-language-server
+      rust-analyzer
+      rustc
+      rustup
       uv
     ];
   };

@@ -123,6 +123,26 @@
             ];
           };
 
+          yamlls = {
+            enable = true;
+            settings = {
+              format.enable = true;
+              validate = true;
+            };
+          };
+          taplo.enable = true;
+          jsonls.enable = true;
+          tofu_ls = {
+            enable = true;
+            filetypes = [
+              "terraform"
+              "terraform-vars"
+              "opentofu"
+              "opentofu-vars"
+              "tf"
+            ];
+          };
+
           rust_analyzer = {
             enable = true;
             cmd = [ "rust-analyzer" ];
