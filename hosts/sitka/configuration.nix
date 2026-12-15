@@ -197,7 +197,8 @@
   sddm.enable = true;
   tauon.enable = true;
   teamspeak.enable = false;
-  virtualbox.enable = true;
+  libvirtd.enable = true;
+  incus.enable = true;
   quarto.enable = true;
   fluxer.enable = true;
   flatpak = {
@@ -233,7 +234,9 @@
       "wheel"
       "dialout"
       "docker"
-    ]; # Enable ‘sudo’ for the user.
+      "libvirtd"
+      "incus-admin"
+    ];
     shell = pkgs.zsh;
     # packages = with pkgs; [ matlab ];
   };

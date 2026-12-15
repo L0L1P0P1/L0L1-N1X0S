@@ -158,8 +158,8 @@
   tauon.enable = true;
   teamspeak.enable = false;
   v2raya.enable = true;
+  libvirtd.enable = true;
   v2rayn.enable = true;
-  virtualbox.enable = true;
   flatpak = {
     enable = true;
     stremio.enable = true;
@@ -190,6 +190,8 @@
       "wheel"
       "video"
       "docker"
+      "libvirtd"
+      "incus-admin"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     ignoreShellProgramCheck = true;

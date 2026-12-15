@@ -15,13 +15,15 @@
     ./docker.nix
     ./environments.nix
     ./fonts.nix
+    ./incus.nix
+    ./kdeconnect.nix
     ./latex.nix
+    ./libvirt.nix
     ./llama-cpp.nix
     ./navidrome.nix
     ./nix-ld.nix
     ./opencode.nix
     ./pdfTools.nix
-    ./kdeconnect.nix
     ./platformio.nix
     ./quarto.nix
     ./sddm
