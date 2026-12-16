@@ -39,7 +39,7 @@
       (with pkgs; [
         # From Stable Channel
         arandr
-        brave
+        chromium
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         syncthing
         mpv
