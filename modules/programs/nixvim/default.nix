@@ -410,6 +410,7 @@
             regex
             rust
             sql
+            terraform
             toml
             typst
             vim
