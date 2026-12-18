@@ -59,6 +59,10 @@ in
       };
     };
 
+    home.packages = [
+      pkgs.ariang
+    ];
+
     systemd.user.services.aria2 = {
       Unit = {
         Description = "aria2 download daemon (RPC)";
