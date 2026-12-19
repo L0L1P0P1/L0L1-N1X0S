@@ -460,49 +460,49 @@
 
     {
       mode = "n";
-      key = "<leader>vd";
+      key = "<leader>gd";
       action = "<cmd>DiffviewOpen<cr>";
       options.desc = "Diff: Working tree (staged/unstaged)";
     }
 
     {
       mode = "n";
-      key = "<leader>vl";
+      key = "<leader>gl";
       action = "<cmd>DiffviewOpen HEAD~1..HEAD<cr>";
       options.desc = "Diff: Last commit";
     }
 
     {
       mode = "n";
-      key = "<leader>vm";
+      key = "<leader>gm";
       action = "<cmd>DiffviewOpen main...HEAD<cr>";
       options.desc = "Diff: Current branch vs main";
     }
 
     {
       mode = "n";
-      key = "<leader>vb";
+      key = "<leader>gb";
       action = ":DiffviewOpen ";
       options.desc = "Diff: Prompt for branch/commit";
     }
 
     {
       mode = "n";
-      key = "<leader>vh";
+      key = "<leader>gh";
       action = "<cmd>DiffviewFileHistory %<cr>";
       options.desc = "Diff: Current file history";
     }
 
     {
       mode = "n";
-      key = "<leader>vH";
+      key = "<leader>gH";
       action = "<cmd>DiffviewFileHistory<cr>";
       options.desc = "Diff: Repo commit history";
     }
 
     {
       mode = "n";
-      key = "<leader>vq";
+      key = "<leader>gq";
       action = "<cmd>DiffviewClose<cr>";
       options.desc = "Diff: Close Diffview";
     }
