@@ -123,15 +123,13 @@
             ];
           };
 
-          yamlls = {
+          rust_analyzer = {
             enable = true;
-            settings = {
-              format.enable = true;
-              validate = true;
-            };
+            cmd = [ "rust-analyzer" ];
+            installCargo = false;
+            installRustc = false;
           };
-          taplo.enable = true;
-          jsonls.enable = true;
+
           tofu_ls = {
             enable = true;
             filetypes = [
@@ -143,11 +141,30 @@
             ];
           };
 
-          rust_analyzer = {
+          ansiblels = {
             enable = true;
-            cmd = [ "rust-analyzer" ];
-            installCargo = false;
-            installRustc = false;
+            package = pkgs.ansible-language-server;
+            settings = {
+              ansible = {
+                validation = {
+                  enabled = true;
+                  lint = {
+                    enabled = true;
+                    path = "${pkgs.ansible-lint}/bin/ansible-lint";
+                  };
+                };
+              };
+            };
+          };
+
+          taplo.enable = true;
+          jsonls.enable = true;
+          yamlls = {
+            enable = true;
+            settings = {
+              format.enable = true;
+              validate = true;
+            };
           };
         };
       };

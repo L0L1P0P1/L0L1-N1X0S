@@ -29,6 +29,7 @@
       llvmPackages_latest.llvm-manpages
       llvmPackages_latest.lldb
 
+      ansible
       cargo
       cmake
       conda

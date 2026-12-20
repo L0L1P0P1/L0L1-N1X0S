@@ -98,6 +98,12 @@
         mapleader = " ";
       };
 
+      filetype.pattern = {
+        ".*.jinja" = "jinja";
+        ".*.jinja2" = "jinja";
+        ".*.j2" = "jinja";
+      };
+
       autoCmd = [
         {
           command = "set shiftwidth=2 tabstop=2";
@@ -399,6 +405,8 @@
             dart
             go
             html
+            jinja
+            jinja_inline
             json
             latex
             lua
