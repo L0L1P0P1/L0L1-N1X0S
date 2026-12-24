@@ -245,6 +245,35 @@
         glow
         ouch
       ];
+      settings = {
+        opener = {
+          play = [
+            {
+              run = "mpv %s";
+              orphan = true;
+              desc = "Play in mpv (playlist)";
+            }
+          ];
+        };
+        open = {
+          prepend_rules = [
+            {
+              mime = "video/*";
+              use = [
+                "play"
+                "reveal"
+              ];
+            }
+            {
+              mime = "audio/*";
+              use = [
+                "play"
+                "reveal"
+              ];
+            }
+          ];
+        };
+      };
       keymap = {
         mgr.prepend_keymap = [
           {
