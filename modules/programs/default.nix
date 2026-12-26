@@ -14,6 +14,7 @@
     ./cli-tools.nix
     ./docker.nix
     ./environments.nix
+    ./ghidra.nix
     ./godot.nix
     ./fonts.nix
     ./incus.nix

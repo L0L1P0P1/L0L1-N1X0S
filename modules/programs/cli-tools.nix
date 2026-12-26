@@ -74,7 +74,10 @@
         unzip
         wget
         whois
+        ltrace
+        gdb
         xev
+        xxd
         xkbmon
         yt-dlp
         zdns

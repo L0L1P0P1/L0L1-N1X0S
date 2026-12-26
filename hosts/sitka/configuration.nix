@@ -184,6 +184,7 @@
   immich.enable = true;
   kdenlive.enable = true;
   latex.enable = true;
+  ghidra.enable = true;
   llama-cpp.enable = true;
   navidrome.enable = true;
   godot.enable = true;
