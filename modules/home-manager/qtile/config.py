@@ -226,6 +226,9 @@ floating_layout = layout.Floating(
     float_rules=[
         # Run the utility of `xprop` to see the wm class and name of an X client.
         *layout.Floating.default_float_rules,
+        Match(
+            func=lambda c: bool(c.window.get_wm_transient_for()),
+        ),
         Match(wm_class="nsxiv"),  # nsxiv
         Match(role="pop-up"),  # pop-up windows
         Match(wm_class="confirmreset"),  # gitk
@@ -405,7 +408,7 @@ screens = [
 dgroups_key_binder = None
 dgroups_app_rules = []
 follow_mouse_focus = True
-bring_front_click = True
+bring_front_click = False
 floats_kept_above = True
 cursor_warp = False
 auto_fullscreen = True

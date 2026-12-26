@@ -186,6 +186,7 @@
   latex.enable = true;
   llama-cpp.enable = true;
   navidrome.enable = true;
+  godot.enable = true;
   typst.enable = true;
   libreOffice.enable = true;
   platformio.enable = true;

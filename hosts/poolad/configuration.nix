@@ -149,6 +149,7 @@
   desktopApps.enable = true;
   docker.enable = true;
   droidcamOBS.enable = true;
+  godot.enable = true;
   incus.enable = true;
   environments.enable = true;
   nix-ld.enable = true;
