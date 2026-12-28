@@ -43,6 +43,7 @@
       nodejs_22
       opentofu
       postgres-language-server
+      python315
       rust-analyzer
       rustc
       rustup
