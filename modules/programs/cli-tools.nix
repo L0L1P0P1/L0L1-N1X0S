@@ -76,6 +76,7 @@
         whois
         ltrace
         gdb
+        gef
         xev
         xxd
         xkbmon
