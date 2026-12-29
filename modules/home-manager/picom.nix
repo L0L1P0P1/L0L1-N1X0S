@@ -45,6 +45,7 @@
 
           unredir-if-possible = false;
           xrender-sync-fence = false;
+
           # only repaint changed regions (full-screen blur repaint every frame adds input lag)
           use-damage = true;
           detect-transient = true;
@@ -62,6 +63,7 @@
             { match = "class_g = 'Thunar'"; opacity = 0.9; },
             { match = "class_g = 'Rofi'"; opacity = 0.85;},
             { match = "fullscreen"; opacity = 1.0; corner-radius = 0; },
+            { match = "class_g = 'cs2'"; opacity = 1.0; corner-radius = 0; },
             { match = "!focused || !group_focused"; dim = 0.14; },
             {
               match = "window_type = 'menu' 
