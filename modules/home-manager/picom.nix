@@ -43,7 +43,8 @@
             strength = 5;
           };
 
-          unredir-if-possible = false;
+          # let fullscreen games (cs2) bypass the compositor
+          unredir-if-possible = true;
           xrender-sync-fence = false;
 
           # only repaint changed regions (full-screen blur repaint every frame adds input lag)

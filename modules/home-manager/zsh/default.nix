@@ -285,14 +285,14 @@
             desc = "Yank selection to register and system clipbaord";
           }
           {
-            on = "<C-n>";
+            on = "<F5>";
             run = "shell -- dragon-drop -x -a -T %s";
             desc = "dragon-drop the current selection";
           }
           {
-            on = "<C-m>";
-            run = "shell -- dragon-drop -x -t | python3 -c \"import sys, urllib.parse; [print(urllib.parse.unquote(line.strip()).replace('file://', '')) for line in sys.stdin]\" | xargs -d '\\n' cp -t $(pwd)";
-            desc = "Drop file in the current working directory";
+            on = "<F6>";
+            run = ''shell 'dragon-drop -x -t | python3 -c "import sys, urllib.parse; [print(urllib.parse.unquote(line.strip()).removeprefix(\"file://\")) for line in sys.stdin]" | xargs -r -d "\n" cp -r -t .' --orphan'';
+            desc = "Drop file into current directory";
           }
           {
             on = "!";
